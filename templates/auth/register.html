@@ -1,0 +1,26 @@
+<!-- templates/auth/register.html -->
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Register</h2>
+<form method="POST">
+    <label for="name">Full Name:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label for="phone">Phone:</label>
+    <input type="text" name="phone" required><br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" required><br><br>
+
+    <label for="confirm_password">Confirm Password:</label>
+    <input type="password" name="confirm_password" required><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+{% endblock %}

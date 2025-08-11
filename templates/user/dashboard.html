@@ -1,0 +1,170 @@
+{% extends 'minimal_layout.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h1>Welcome back, {{ session['user_name'] }}!</h1>
+        <p>Manage your bookings and account from your personal dashboard</p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🏨</div>
+            <div class="stat-info">
+                <h3>{{ bookings_count or 0 }}</h3>
+                <p>Total Bookings</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <h3>{{ upcoming_bookings or 0 }}</h3>
+                <p>Upcoming Stays</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+                <h3>{{ loyalty_points or 0 }}</h3>
+                <p>Loyalty Points</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💳</div>
+            <div class="stat-info">
+                <h3>${{ total_spent or 0 }}</h3>
+                <p>Total Spent</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+            <a href="{{ url_for('booking.book_room', room_id=1) }}" class="action-card book">
+
+                <div class="action-icon">🏨</div>
+                <h3>Book a Room</h3>
+                <p>Find and reserve your perfect stay</p>
+            </a>
+            <a href="{{ url_for('user.my_bookings') }}" class="action-card bookings">
+                <div class="action-icon">📋</div>
+                <h3>My Bookings</h3>
+                <p>View and manage your reservations</p>
+            </a>
+            <a href="{{ url_for('user.profile') }}" class="action-card profile">
+                <div class="action-icon">👤</div>
+                <h3>Edit Profile</h3>
+                <p>Update your personal information</p>
+            </a>
+            <a href="{{ url_for('user.contact') }}" class="action-card contact">
+                <div class="action-icon">💬</div>
+                <h3>Contact Us</h3>
+                <p>Get help from our support team</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Upcoming Bookings Preview -->
+    <div class="upcoming-section">
+        <div class="section-header">
+            <h2>Upcoming Stays</h2>
+            <a href="{{ url_for('user.my_bookings') }}" class="view-all-link">View All</a>
+        </div>
+        
+        {% if recent_bookings %}
+        <div class="booking-preview-grid">
+            {% for booking in recent_bookings[:3] %}
+            <div class="booking-preview-card">
+                <div class="booking-header">
+                    <h4>{{ booking['room_type'] }}</h4>
+                    <span class="booking-status status-{{ booking['status'].lower() }}">{{ booking['status'] }}</span>
+                </div>
+                <div class="booking-dates">
+                    <div class="date-info">
+                        <span class="label">Check-in</span>
+                        <span class="date">{{ booking['check_in'] }}</span>
+                    </div>
+                    <div class="date-info">
+                        <span class="label">Check-out</span>
+                        <span class="date">{{ booking['check_out'] }}</span>
+                    </div>
+                </div>
+                <div class="booking-actions">
+                    <button class="btn btn-sm btn-outline">View Details</button>
+                    {% if booking['status'] != 'Cancelled' %}
+                    <button class="btn btn-sm btn-danger">Cancel</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🏨</div>
+            <h3>No upcoming bookings</h3>
+            <p>Ready for your next adventure? Book a room today!</p>
+            <a href="{{ url_for('user.book_room') }}" class="btn btn-primary">Book Now</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Special Offers -->
+    <div class="offers-section">
+        <h2>Special Offers for You</h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-badge">20% OFF</div>
+                <h4>Weekend Getaway</h4>
+                <p>Book 2 nights and save 20% on weekend stays</p>
+                <button class="btn btn-primary">Claim Offer</button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-badge">FREE</div>
+                <h4>Loyalty Reward</h4>
+                <p>Free breakfast with your next booking</p>
+                <button class="btn btn-primary">Use Reward</button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-badge">NEW</div>
+                <h4>Extended Stay</h4>
+                <p>Book 7+ nights and get the best rates</p>
+                <button class="btn btn-primary">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Menu -->
+    <div class="account-menu">
+        <h3>Account Management</h3>
+        <div class="menu-grid">
+            <a href="{{ url_for('user.profile') }}" class="menu-item">
+                <span class="menu-icon">⚙️</span>
+                <span>Account Settings</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">💳</span>
+                <span>Payment Methods</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">🔔</span>
+                <span>Notifications</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">📋</span>
+                <span>Booking History</span>
+            </a>
+            <a href="#" class="menu-item">
+                <span class="menu-icon">🏆</span>
+                <span>Loyalty Program</span>
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="menu-item logout">
+                <span class="menu-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

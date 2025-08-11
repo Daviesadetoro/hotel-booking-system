@@ -1,0 +1,45 @@
+{% extends 'admin_layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color: #6a0dad;">All Rooms</h2>
+
+    {% if rooms %}
+    <div class="table-responsive shadow rounded bg-white p-3">
+        <table class="table table-hover table-bordered text-center">
+            <thead class="table-indigo text-white" style="background-color: #6a0dad;">
+                <tr>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Price (₦)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td>{{ room.room_number }}</td>
+                    <td>{{ room.room_type }}</td>
+                    <td>{{ room.price }}</td>
+                    <td>
+                        <span class="badge {% if room.status == 'Available' %}bg-success{% else %}bg-secondary{% endif %}">
+                            {{ room.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin.edit_room', room_id=room.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{{ url_for('admin.delete_room', room_id=room.id) }}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Are you sure you want to delete this room?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted">No rooms added yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

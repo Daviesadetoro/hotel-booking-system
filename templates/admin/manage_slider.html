@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Manage Homepage Slider</h2>
+
+    <form method="POST" action="{{ url_for('admin.add_slider') }}" enctype="multipart/form-data" class="mt-4">
+        <div class="mb-3">
+            <label for="title" class="form-label">Slider Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Slider Image</label>
+            <input type="file" class="form-control" id="image" name="image" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Slider</button>
+    </form>
+
+    <hr class="my-5">
+
+    <h4>Existing Slides</h4>
+    {% if sliders %}
+    <div class="row mt-4">
+        {% for slider in sliders %}
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <img src="{{ url_for('static', filename='uploads/' ~ slider.image_path) }}" class="card-img-top" alt="{{ slider.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ slider.title }}</h5>
+                    <a href="{{ url_for('admin.delete_slider', slider_id=slider.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No sliders added yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

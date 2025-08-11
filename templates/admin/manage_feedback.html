@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Manage User Feedback</h2>
+
+    {% if feedback_list %}
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Message</th>
+                <th>Submitted On</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in feedback_list %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ fb.name }} ({{ fb.email }})</td>
+                <td>{{ fb.message }}</td>
+                <td>{{ fb.created_at }}</td>
+                <td>
+                    <a href="{{ url_for('admin.delete_feedback', feedback_id=fb.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Delete this feedback?');">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No feedback received yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

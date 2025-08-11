@@ -1,0 +1,23 @@
+{% extends 'minimal_layout.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="success-card">
+        <h1>Booking Confirmed 🎉</h1>
+        <p>Thank you for booking with us!</p>
+
+        <div class="room-info">
+            <img src="{{ url_for('static', filename='uploads/' + room.image) }}" alt="{{ room.room_type }}" style="max-width: 400px; border-radius: 10px;">
+
+            <div class="details">
+                <h2>{{ room.room_type }}</h2>
+                <p><strong>Price:</strong> ${{ room.price }} per night</p>
+                <p><strong>Check-in:</strong> {{ check_in }}</p>
+                <p><strong>Check-out:</strong> {{ check_out }}</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary mt-3">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

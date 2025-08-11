@@ -1,0 +1,252 @@
+{% extends 'minimal_layout.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Book Your Perfect Stay</h1>
+        <p>Choose from our premium rooms and suites</p>
+    </div>
+
+    <!-- Room Filters -->
+    
+    <div class="rooms-gallery">
+     <div class="room-card">
+        <div class="room-image">
+            <img src="{{ url_for('static', filename='uploads/room1.jpg') }}" alt="Standard Room">
+            <div class="room-status available">Available</div>
+        </div>
+        <div class="room-details">
+            <h3>Standard Room</h3>
+            <div class="room-features">
+                <span class="feature">2 Guests</span>
+                <span class="feature">Free WiFi</span>
+                <span class="feature">Air Conditioning</span>
+            </div>
+            <div class="room-price">
+                <span class="price">$80</span>
+                <span class="period">per night</span>
+            </div>
+        </div>
+     </div>
+
+     <div class="room-card">
+        <div class="room-image">
+            <img src="{{ url_for('static', filename='uploads/room2.jpg') }}" alt="Deluxe Room">
+            <div class="room-status available">Available</div>
+        </div>
+        <div class="room-details">
+            <h3>Deluxe Room</h3>
+            <div class="room-features">
+                <span class="feature">2 Guests</span>
+                <span class="feature">City View</span>
+                <span class="feature">King Bed</span>
+            </div>
+            <div class="room-price">
+                <span class="price">$120</span>
+                <span class="period">per night</span>
+            </div>
+
+        </div>
+    </div>
+
+        <div class="room-card">
+        <div class="room-image">
+            <img src="{{ url_for('static', filename='uploads/room3.jpg') }}" alt="Suite Room">
+            <div class="room-status unavailable">Booked</div>
+        </div>
+        <div class="room-details">
+            <h3>Luxury Suite</h3>
+            <div class="room-features">
+                <span class="feature">4 Guests</span>
+                <span class="feature">Jacuzzi</span>
+                <span class="feature">Sea View</span>
+            </div>
+            <div class="room-price">
+                <span class="price">$200</span>
+                <span class="period">per night</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Room Gallery -->
+    <div class="rooms-gallery">
+        {% for room in rooms %}
+        <div class="room-card" data-room-id="{{ room['id'] }}">
+    <div class="room-image">
+        <img src="{{ url_for('static', filename='uploads/' + room.image) }}" alt="{{ room.name }}">
+        <div class="room-status {{ 'available' if room['status'] == 'Available' else 'unavailable' }}">
+            {{ room['status'] }}
+        </div>
+    </div>
+    <div class="room-details">
+        <h3>{{ room['room_type'] }}</h3>
+        <div class="room-features">
+            <span class="feature">2 Guests</span>
+            <span class="feature">Free WiFi</span>
+            <span class="feature">Air Conditioning</span>
+        </div>
+        <div class="room-price">
+            <span class="price">${{ room['price'] }}</span>
+            <span class="period">per night</span>
+        </div>
+        <button class="select-room-btn"
+                onclick="selectRoom('{{ room.id }}', '{{ room.room_type }}', '{{ room.price }}')"
+                {% if room.status != 'Available' %}disabled{% endif %}>
+            {% if room.status == 'Available' %}Select Room{% else %}Unavailable{% endif %}
+        </button>
+    </div>
+</div>
+
+        {% endfor %}
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-form-section">
+        <div class="booking-form-card">
+            <h2>Complete Your Booking</h2>
+           <form method="POST" action="{{ url_for('booking.book_room', room_id=room_id) }}">
+
+
+
+
+                <div class="selected-room-info" id="selectedRoomInfo" style="display: none;">
+                    <h4>Selected Room</h4>
+                    <div class="selected-room-details">
+                        <span id="selectedRoomType"></span>
+                        <span id="selectedRoomPrice"></span>
+                    </div>
+                </div>
+
+                <input type="hidden" name="room_id" id="selectedRoomId" required>
+
+                <div class="form-group">
+                    <label for="check_in">Check-in Date</label>
+                    <input type="date" name="check_in" id="check_in" required>
+                </div>
+<input type="hidden" name="room_id" value="{{ room_id }}">
+                <div class="form-group">
+                    <label for="check_out">Check-out Date</label>
+                    <input type="date" name="check_out" id="check_out" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <select name="guests" id="guests">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="special_requests">Special Requests</label>
+                        <textarea name="special_requests" id="special_requests" placeholder="Any special requests or requirements..."></textarea>
+                    </div>
+                </div>
+
+                <div class="booking-summary" id="bookingSummary" style="display: none;">
+                    <h4>Booking Summary</h4>
+                    <div class="summary-row">
+                        <span>Room:</span>
+                        <span id="summaryRoom"></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Duration:</span>
+                        <span id="summaryDuration"></span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="summaryTotal"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-book">Book Now - Secure Your Stay</button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function selectRoom(roomId, roomType, price) {
+    document.getElementById('selectedRoomId').value = roomId;
+    document.getElementById('selectedRoomType').textContent = roomType;
+    document.getElementById('selectedRoomPrice').textContent = '$' + price + ' per night';
+    document.getElementById('selectedRoomInfo').style.display = 'block';
+    
+    // Update form action URL
+    document.getElementById('bookingForm').action = '/book/' + roomId;
+
+    document.querySelectorAll('.room-card').forEach(card => card.classList.remove('selected'));
+    document.querySelector(`[data-room-id="${roomId}"]`).classList.add('selected');
+
+    updateBookingSummary();
+    validateBookingForm();
+}
+
+function validateBookingForm() {
+    const roomId = document.getElementById('selectedRoomId').value;
+    const checkIn = document.getElementById('check_in').value;
+    const checkOut = document.getElementById('check_out').value;
+
+    const isValid = roomId && checkIn && checkOut && new Date(checkOut) > new Date(checkIn);
+    document.getElementById('bookNowBtn').disabled = !isValid;
+}
+function validateRoomSelected() {
+    const roomId = document.getElementById('selectedRoomId').value;
+    if (!roomId) {
+        alert("Please select a room before booking.");
+        return false;
+    }
+    return true;
+}
+
+
+function updateBookingSummary() {
+    const checkIn = document.getElementById('check_in').value;
+    const checkOut = document.getElementById('check_out').value;
+    const price = document.getElementById('selectedRoomPrice').textContent.match(/\$(\d+)/);
+    
+    if (checkIn && checkOut && price) {
+        const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
+        const total = nights * parseInt(price[1]);
+        
+        document.getElementById('summaryDuration').textContent = nights + ' nights';
+        document.getElementById('summaryTotal').textContent = '$' + total;
+        document.getElementById('bookingSummary').style.display = 'block';
+    }
+}
+document.getElementById('check_in').addEventListener('change', () => {
+    updateBookingSummary();
+    validateBookingForm();
+});
+document.getElementById('check_out').addEventListener('change', () => {
+    updateBookingSummary();
+    validateBookingForm();
+});
+
+document.getElementById('check_in').addEventListener('change', updateBookingSummary);
+document.getElementById('check_out').addEventListener('change', updateBookingSummary);
+
+// Set minimum date to today
+document.getElementById('check_in').min = new Date().toISOString().split('T')[0];
+document.getElementById('check_out').min = new Date().toISOString().split('T')[0];
+
+document.querySelectorAll('.room-card').forEach(card => {
+    card.addEventListener('click', function () {
+        // Remove .selected from all
+        document.querySelectorAll('.room-card').forEach(c => c.classList.remove('selected'));
+        
+        // Add .selected to clicked one
+        this.classList.add('selected');
+
+        // Set hidden input value
+        const roomId = this.dataset.roomId;
+        document.getElementById('selected-room-id').value = roomId;
+    });
+});
+</script>
+{% endblock %}

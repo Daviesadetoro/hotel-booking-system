@@ -1,0 +1,265 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="homepage">
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h2>Welcome to Hotel Miramar</h2>
+                    <p>Experience unparalleled comfort and luxury in the heart of Lagos. Our world-class facilities, breathtaking views, and exceptional hospitality create memories that last a lifetime.</p>
+                    <div class="welcome-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🏨</span>
+                            <div class="feature-text">
+                                <h4>Luxury Accommodations</h4>
+                                <p>Elegantly designed rooms and suites</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🍽️</span>
+                            <div class="feature-text">
+                                <h4>Fine Dining</h4>
+                                <p>Gourmet restaurants and room service</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🏊‍♂️</span>
+                            <div class="feature-text">
+                                <h4>Premium Amenities</h4>
+                                <p>Pool, spa, fitness center, and more</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-image">
+                    <img src="/static/images/hotel-lobby.jpg" alt="Hotel Lobby">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Hotel Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Luxury Rooms</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5★</span>
+                    <span class="stat-label">Rating</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Concierge</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Happy Guests</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Premium Services & Amenities</h2>
+                <p>Everything you need for an extraordinary stay</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏊‍♂️</div>
+                    <h4>Swimming Pool</h4>
+                    <p>Infinity pool with stunning city views</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💆‍♀️</div>
+                    <h4>Spa & Wellness</h4>
+                    <p>Full-service spa and fitness center</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h4>Fine Dining</h4>
+                    <p>Multiple restaurants and bars</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h4>Valet Parking</h4>
+                    <p>Complimentary valet and car service</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h4>Business Center</h4>
+                    <p>Meeting rooms and conference facilities</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h4>Concierge</h4>
+                    <p>24/7 personalized guest services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2>What Our Guests Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Exceptional service and beautiful rooms. The staff went above and beyond to make our stay memorable."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/static/images/guest1.jpg" alt="Guest">
+                        <div class="author-info">
+                            <h5>Sarah Johnson</h5>
+                            <span>Business Traveler</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Perfect location and amazing amenities. The pool area is absolutely stunning with great city views."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/static/images/guest2.jpg" alt="Guest">
+                        <div class="author-info">
+                            <h5>Michael Chen</h5>
+                            <span>Vacation Guest</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Outstanding hospitality and attention to detail. Will definitely be returning for future visits to Lagos."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/static/images/guest3.jpg" alt="Guest" onerror="this.src='/static/images/default-avatar.jpg'">
+                        <div class="author-info">
+                            <h5>Emily Rodriguez</h5>
+                            <span>Conference Attendee</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section">
+        <div class="container">
+            <div class="location-content">
+                <div class="location-info">
+                    <h2>Prime Location in Lagos</h2>
+                    <p>Strategically located on Lekki-Epe Expressway, providing easy access to business districts, shopping centers, and popular attractions.</p>
+                    
+                    <div class="location-highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✈️</span>
+                            <div>
+                                <h4>15 minutes from Airport</h4>
+                                <p>Quick access to Murtala Muhammed Airport</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🏢</span>
+                            <div>
+                                <h4>Business District</h4>
+                                <p>Close to Victoria Island and Ikoyi</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🛍️</span>
+                            <div>
+                                <h4>Shopping & Entertainment</h4>
+                                <p>Walking distance to major malls</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h4>Contact Information</h4>
+                        <p><strong>Address:</strong> Plot 10, Lekki-Epe Expressway, Lagos, Nigeria</p>
+                        <p><strong>Phone:</strong> +234 800 123 4567</p>
+                        <p><strong>Email:</strong> info@HotelMiramar.com</p>
+                    </div>
+                </div>
+                
+                <div class="location-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.7031!2d3.5532!3d6.4474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjYnNTAuNiJOIDPCsDMzJzExLjYiRQ!5e0!3m2!1sen!2sng!4v1234567890!5m2!1sen!2sng" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+// Hero carousel functionality
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const indicators = document.querySelectorAll('.indicator');
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    indicators.forEach(indicator => indicator.classList.remove('active'));
+    
+    slides[index].classList.add('active');
+    indicators[index].classList.add('active');
+    currentSlide = index;
+}
+
+function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+}
+
+function prevSlide() {
+    const prev = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prev);
+}
+
+// Event listeners
+document.querySelector('.hero-next').addEventListener('click', nextSlide);
+document.querySelector('.hero-prev').addEventListener('click', prevSlide);
+
+indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => showSlide(index));
+});
+
+// Auto-advance slides
+setInterval(nextSlide, 5000);
+
+// Set minimum dates for booking widget
+const today = new Date().toISOString().split('T')[0];
+document.querySelector('input[name="check_in"]').min = today;
+document.querySelector('input[name="check_out"]').min = today;
+
+// Update checkout min date when checkin changes
+document.querySelector('input[name="check_in"]').addEventListener('change', function() {
+    const checkinDate = new Date(this.value);
+    checkinDate.setDate(checkinDate.getDate() + 1);
+    document.querySelector('input[name="check_out"]').min = checkinDate.toISOString().split('T')[0];
+});
+</script>
+{% endblock %}

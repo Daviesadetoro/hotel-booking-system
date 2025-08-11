@@ -1,0 +1,50 @@
+{% extends 'minimal_layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Contact Us</h2>
+    <p>If you have any questions, feedback, or inquiries, feel free to reach out to us using the form below.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('user.contact') }}" method="POST">
+        <div class="mb-3">
+            <label for="name" class="form-label">Full Name:</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email Address:</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="subject" class="form-label">Subject:</label>
+            <input type="text" class="form-control" id="subject" name="subject" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="message" class="form-label">Message:</label>
+            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+
+    <hr class="my-5">
+
+    <h4>Our Contact Details</h4>
+    <p><strong>Address:</strong> Plot 10, Lekki-Epe Expressway, Lagos, Nigeria</p>
+    <p><strong>Email:</strong> info@miramarsg.com</p>
+    <p><strong>Phone:</strong> +234 800 123 4567</p>
+</div>
+{% endblock %}

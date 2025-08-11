@@ -1,0 +1,41 @@
+<!-- templates/user/my_bookings.html -->
+{% extends 'minimal_layout.html' %}
+
+{% block content %}
+<h2>My Bookings</h2>
+
+{% if bookings %}
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Room</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Status</th>
+            <th>Cancel</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking['room_type'] }}</td>
+            <td>{{ booking['check_in'] }}</td>
+            <td>{{ booking['check_out'] }}</td>
+            <td>{{ booking['status'] }}</td>
+            <td>
+                {% if booking['status'] != 'Cancelled' %}
+                <form method="post" action="{{ url_for('user.cancel_booking', booking_id=booking['id']) }}">
+                    <button type="submit">Cancel</button>
+                </form>
+                {% else %}
+                Cancelled
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No bookings found.</p>
+{% endif %}
+{% endblock %}

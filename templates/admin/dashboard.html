@@ -1,0 +1,14 @@
+<!-- templates/admin/dashboard.html -->
+{% extends 'admin_layout.html' %}
+
+{% block content %}
+<div class="admin-dashboard container" style="max-width: 900px; margin: auto; padding: 2rem;">
+    <h2 style="color: #5e4b8b; text-align: center; margin-bottom: 2rem;">Admin Dashboard</h2>
+
+    <div class="dashboard-links" style="display: flex; flex-direction: column; gap: 1rem;">
+        <a href="{{ url_for('admin.add_room') }}" class="dashboard-btn">➕ Add Room</a>
+        <a href="{{ url_for('admin.view_rooms') }}" class="dashboard-btn">🛏️ View Rooms</a>
+        <a href="{{ url_for('admin.manage_bookings') }}" class="dashboard-btn">📋 Manage Bookings</a>
+    </div>
+</div>
+{% endblock %}

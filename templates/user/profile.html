@@ -1,0 +1,301 @@
+{% extends 'minimal_layout.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>My Profile</h1>
+        <p>Manage your account information and preferences</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {{ message }}
+            <button type="button" class="alert-close">&times;</button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="profile-layout">
+        <!-- Profile Sidebar -->
+        <div class="profile-sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <img src="/static/images/default-avatar.jpg" alt="Profile Picture" id="profileImage">
+                    <button class="avatar-upload-btn">📷</button>
+                    <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                </div>
+                <div class="profile-info">
+                    <h3>{{ user.name }}</h3>
+                    <p class="profile-email">{{ user.email }}</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">{{ bookings_count or 0 }}</span>
+                            <span class="stat-label">Bookings</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ loyalty_points or 0 }}</span>
+                            <span class="stat-label">Points</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-sidebar">
+                <h4>Quick Actions</h4>
+                <div class="sidebar-actions">
+                    <a href="{{ url_for('user.my_bookings') }}" class="sidebar-action">
+                        <span class="action-icon">📋</span>
+                        <span>My Bookings</span>
+                    </a>
+                    <a href="{{ url_for('user.book_room') }}" class="sidebar-action">
+                        <span class="action-icon">🏨</span>
+                        <span>Book a Room</span>
+                    </a>
+                    <a href="#" class="sidebar-action">
+                        <span class="action-icon">💳</span>
+                        <span>Payment Methods</span>
+                    </a>
+                    <a href="#" class="sidebar-action">
+                        <span class="action-icon">🏆</span>
+                        <span>Loyalty Program</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- Personal Information -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Personal Information</h2>
+                    <p>Update your personal details and contact information</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('user.profile') }}" class="profile-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" name="name" id="name" value="{{ user.name }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" name="phone" id="phone" value="{{ user.phone or '' }}" placeholder="+234 xxx xxx xxxx">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="{{ user.email }}" readonly>
+                            <small class="form-note">Email cannot be changed. Contact support if needed.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date_of_birth">Date of Birth</label>
+                            <input type="date" name="date_of_birth" id="date_of_birth" value="{{ user.date_of_birth or '' }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nationality">Nationality</label>
+                            <select name="nationality" id="nationality">
+                                <option value="">Select Country</option>
+                                <option value="NG" {{ 'selected' if user.nationality == 'NG' else '' }}>Nigeria</option>
+                                <option value="US" {{ 'selected' if user.nationality == 'US' else '' }}>United States</option>
+                                <option value="GB" {{ 'selected' if user.nationality == 'GB' else '' }}>United Kingdom</option>
+                                <option value="CA" {{ 'selected' if user.nationality == 'CA' else '' }}>Canada</option>
+                                <!-- Add more countries as needed -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select name="gender" id="gender">
+                                <option value="">Prefer not to say</option>
+                                <option value="male" {{ 'selected' if user.gender == 'male' else '' }}>Male</option>
+                                <option value="female" {{ 'selected' if user.gender == 'female' else '' }}>Female</option>
+                                <option value="other" {{ 'selected' if user.gender == 'other' else '' }}>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Address Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group span-2">
+                                <label for="address">Street Address</label>
+                                <input type="text" name="address" id="address" value="{{ user.address or '' }}" placeholder="Enter your full address">
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" name="city" id="city" value="{{ user.city or '' }}" placeholder="City">
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State/Province</label>
+                                <input type="text" name="state" id="state" value="{{ user.state or '' }}" placeholder="State">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Security Settings</h2>
+                    <p>Manage your password and security preferences</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('user.change_password') }}" class="security-form">
+                    <div class="form-group">
+                        <label for="current_password">Current Password</label>
+                        <input type="password" name="current_password" id="current_password" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="new_password">New Password</label>
+                            <input type="password" name="new_password" id="new_password">
+                            <small class="form-note">Leave blank if you don't want to change your password</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm New Password</label>
+                            <input type="password" name="confirm_password" id="confirm_password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary">Change Password</button>
+                </form>
+            </div>
+
+            <!-- Preferences -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2>Preferences</h2>
+                    <p>Customize your experience and notification settings</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('user.update_preferences') }}" class="preferences-form">
+                    <div class="preference-group">
+                        <h4>Communication Preferences</h4>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="email_notifications" {{ 'checked' if user.email_notifications else '' }}>
+                                <span class="checkmark"></span>
+                                Email notifications for bookings
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sms_notifications" {{ 'checked' if user.sms_notifications else '' }}>
+                                <span class="checkmark"></span>
+                                SMS notifications for important updates
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="marketing_emails" {{ 'checked' if user.marketing_emails else '' }}>
+                                <span class="checkmark"></span>
+                                Promotional emails and special offers
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="preference-group">
+                        <h4>Room Preferences</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="preferred_room_type">Preferred Room Type</label>
+                                <select name="preferred_room_type" id="preferred_room_type">
+                                    <option value="">No preference</option>
+                                    <option value="standard" {{ 'selected' if user.preferred_room_type == 'standard' else '' }}>Standard</option>
+                                    <option value="deluxe" {{ 'selected' if user.preferred_room_type == 'deluxe' else '' }}>Deluxe</option>
+                                    <option value="suite" {{ 'selected' if user.preferred_room_type == 'suite' else '' }}>Suite</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bed_preference">Bed Preference</label>
+                                <select name="bed_preference" id="bed_preference">
+                                    <option value="">No preference</option>
+                                    <option value="single" {{ 'selected' if user.bed_preference == 'single' else '' }}>Single</option>
+                                    <option value="double" {{ 'selected' if user.bed_preference == 'double' else '' }}>Double</option>
+                                    <option value="king" {{ 'selected' if user.bed_preference == 'king' else '' }}>King</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                </form>
+            </div>
+
+            <!-- Account Actions -->
+            <div class="profile-section danger-section">
+                <div class="section-header">
+                    <h2>Account Actions</h2>
+                    <p>Manage your account status</p>
+                </div>
+
+                <div class="danger-actions">
+                    <button class="btn btn-outline" onclick="exportData()">Export My Data</button>
+                    <button class="btn btn-danger" onclick="confirmDeleteAccount()">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Alert close functionality
+document.querySelectorAll('.alert-close').forEach(btn => {
+    btn.addEventListener('click', function() {
+        this.parentElement.style.display = 'none';
+    });
+});
+
+// Avatar upload
+document.querySelector('.avatar-upload-btn').addEventListener('click', function() {
+    document.getElementById('avatarUpload').click();
+});
+
+document.getElementById('avatarUpload').addEventListener('change', function(e) {
+    if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('profileImage').src = e.target.result;
+        };
+        reader.readAsDataURL(e.target.files[0]);
+    }
+});
+
+// Password confirmation validation
+document.getElementById('confirm_password').addEventListener('input', function() {
+    const newPassword = document.getElementById('new_password').value;
+    const confirmPassword = this.value;
+    
+    if (newPassword !== confirmPassword) {
+        this.setCustomValidity('Passwords do not match');
+    } else {
+        this.setCustomValidity('');
+    }
+});
+
+function exportData() {
+    if (confirm('This will generate a file with all your account data. Continue?')) {
+        // Implement data export functionality
+        alert('Data export initiated. You will receive an email with your data shortly.');
+    }
+}
+
+function confirmDeleteAccount() {
+    if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        if (confirm('This will permanently delete all your data including bookings and preferences. Type "DELETE" to confirm.')) {
+            // Implement account deletion
+            window.location.href = '/delete-account';
+        }
+    }
+}
+</script>
+{% endblock %}
